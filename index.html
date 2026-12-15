@@ -1,0 +1,825 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Weihnachts-Escape-Room: Das Geheimnis der verschwundenen Weihnachtsnacht</title>
+  <meta name="description" content="Ein Escape Room auf Deutsch: sechs Rätsel, ein Lebkuchenhaus und ein hungriger Weihnachtsmann.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Gloock&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="is-start">
+
+<!-- ============ Shared SVG definitions: gradients and icons ============ -->
+<svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <radialGradient id="g-glow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="stop-glow-a"/>
+      <stop offset="100%" class="stop-glow-b"/>
+    </radialGradient>
+    <radialGradient id="g-moon" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" class="stop-moon-a"/>
+      <stop offset="100%" class="stop-moon-b"/>
+    </radialGradient>
+    <linearGradient id="g-window" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="stop-win-a"/>
+      <stop offset="100%" class="stop-win-b"/>
+    </linearGradient>
+  </defs>
+
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5 21 21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M4 8h4a2 2 0 1 1 4 0h4v4a2 2 0 1 1 0 4v4h-4a2 2 0 1 0-4 0H4v-4a2 2 0 1 0 0-4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-spy" viewBox="0 0 24 24"><path d="M3 11h18M6 11l1.5-6h9L18 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="8" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="16" cy="16" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 16h2" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-gift" viewBox="0 0 24 24"><rect x="3.5" y="9" width="17" height="11.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 9h19M12 9v11.5M12 9c-1.5-4-6-4.5-6-2s3.5 2 6 2c2.5 0 6 .5 6-2s-4.5-2-6 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5l3.5 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-quill" viewBox="0 0 24 24"><path d="M20 4c-8 1-12 6-13 13l-2 3M7 17c5 0 9-3 11-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5 10 17.5 19.5 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-cross" viewBox="0 0 24 24"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 17h6M10 20.5h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.4 1.1 2.2h5c0-.8.4-1.6 1.1-2.2A6 6 0 0 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z" fill="currentColor"/></symbol>
+
+  <!-- A half-timbered house for the village -->
+  <symbol id="v-house-a" viewBox="0 0 140 180">
+    <rect class="v-wall" x="12" y="70" width="116" height="110"/>
+    <path class="v-timber-line" d="M12 110h116M12 145h116M50 70v110M90 70v110M12 70l38 40M128 70l-38 40"/>
+    <path class="v-roof" d="M0 76 70 2l70 74z"/>
+    <path class="v-roof-snow" d="M-2 78 70 0l72 78c-6 2-9-6-14-4s-6 8-12 6-6-6-11-5-4 7-10 6-5-6-10-5-4 6-9 5c-6-1-6-6-11-6s-5 7-11 6-5-6-10-5-4 7-10 6-6-6-11-5-5 7-10 6-6-8-11-6z"/>
+    <rect class="v-win w1" x="22" y="118" width="20" height="22" rx="2"/>
+    <rect class="v-win w2" x="98" y="118" width="20" height="22" rx="2"/>
+    <rect class="v-win w3" x="60" y="78" width="20" height="24" rx="2"/>
+    <rect class="v-door" x="58" y="148" width="24" height="32" rx="12"/>
+  </symbol>
+  <symbol id="v-house-b" viewBox="0 0 110 200">
+    <rect class="v-wall-2" x="8" y="70" width="94" height="130"/>
+    <path class="v-timber-line" d="M8 105h94M8 140h94M8 172h94M40 70v130M70 70v130"/>
+    <path class="v-roof" d="M0 74 55 0l55 74z"/>
+    <path class="v-roof-snow" d="M-2 76 55 -2l57 78c-5 2-8-5-12-4s-5 8-10 6-5-6-9-5-4 7-9 6-5-6-9-5-4 6-9 5-5-6-9-6-5 6-9 5-5-6-9-5-5 7-9 5-5-6-9-4z"/>
+    <rect class="v-win w2" x="16" y="112" width="18" height="22" rx="2"/>
+    <rect class="v-win w1" x="76" y="112" width="18" height="22" rx="2"/>
+    <rect class="v-win w3" x="46" y="146" width="18" height="20" rx="2"/>
+    <circle class="v-win w1" cx="55" cy="44" r="8"/>
+  </symbol>
+  <symbol id="v-pine" viewBox="0 0 100 160">
+    <rect class="v-trunk" x="44" y="140" width="12" height="20"/>
+    <path class="v-pine" d="M50 0 82 52H66l26 44H74l26 46H0l26-46H8l26-44H18z"/>
+    <path class="v-pine-snow" d="M50 0 64 24c-4 3-8-2-14 2-6-4-10 1-14-2zM30 52c8 3 14-3 20 1 6-4 12 2 20-1l-4-0zM22 96c10 4 18-4 28 1 10-5 18 3 28-1z"/>
+  </symbol>
+  <symbol id="v-lantern" viewBox="0 0 60 200">
+    <circle class="v-lamp-glow" cx="30" cy="40" r="30"/>
+    <rect class="v-post" x="27" y="56" width="6" height="144"/>
+    <path class="v-post" d="M18 30h24l-4 24H22z"/>
+    <rect class="v-lamp" x="22" y="32" width="16" height="20" rx="2"/>
+    <path class="v-post" d="M16 30 30 18l14 12z"/>
+  </symbol>
+</svg>
+
+<!-- ============ Sky: stars, moon, sleigh ============ -->
+<div class="sky" aria-hidden="true">
+  <svg class="sky-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
+    <circle class="moon-glow" cx="1330" cy="160" r="150"/>
+    <circle class="moon" cx="1330" cy="160" r="48"/>
+    <circle class="moon-crater" cx="1316" cy="148" r="8"/>
+    <circle class="moon-crater" cx="1346" cy="174" r="5"/>
+    <g class="stars">
+      <circle class="star t1" cx="80" cy="70" r="2"/><circle class="star t2" cx="190" cy="160" r="1.5"/><circle class="star t3" cx="300" cy="60" r="2.4"/>
+      <circle class="star t2" cx="420" cy="200" r="1.6"/><circle class="star t1" cx="520" cy="90" r="1.8"/><circle class="star t3" cx="640" cy="40" r="1.4"/>
+      <circle class="star t1" cx="720" cy="170" r="2.2"/><circle class="star t2" cx="840" cy="80" r="1.6"/><circle class="star t3" cx="950" cy="210" r="1.8"/>
+      <circle class="star t1" cx="1040" cy="60" r="2"/><circle class="star t2" cx="1150" cy="140" r="1.4"/><circle class="star t3" cx="1230" cy="40" r="2"/>
+      <circle class="star t1" cx="1470" cy="90" r="1.8"/><circle class="star t2" cx="1540" cy="230" r="2.2"/><circle class="star t3" cx="1440" cy="300" r="1.5"/>
+      <circle class="star t2" cx="60" cy="280" r="1.6"/><circle class="star t3" cx="250" cy="320" r="1.8"/><circle class="star t1" cx="610" cy="280" r="1.4"/>
+      <circle class="star t3" cx="1000" cy="320" r="1.6"/><circle class="star t1" cx="1250" cy="330" r="1.8"/><circle class="star t2" cx="380" cy="420" r="1.4"/>
+      <path class="star-big t2" d="M170 230l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      <path class="star-big t1" d="M1100 230l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+      <path class="star-big t3" d="M780 120l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+    </g>
+    <g class="sleigh">
+      <g class="sleigh-bob">
+        <path class="sil-line" d="M60 40 C 120 52, 160 56, 214 52"/>
+        <g class="deer">
+          <ellipse class="sil" cx="30" cy="40" rx="24" ry="10"/>
+          <path class="sil" d="M48 36l10-14 8 2-4 6-8 10z"/>
+          <path class="sil-line" d="M60 22l-2-12M60 18l6-6M58 14l-6-6M10 44l-8 14M18 46l-2 16M40 46l6 14M48 44l12 10"/>
+          <path class="sil-line" d="M8 36l-8-6"/>
+        </g>
+        <g class="deer" transform="translate(74 6)">
+          <ellipse class="sil" cx="30" cy="40" rx="24" ry="10"/>
+          <path class="sil" d="M48 36l10-14 8 2-4 6-8 10z"/>
+          <path class="sil-line" d="M60 22l-2-12M60 18l6-6M58 14l-6-6M10 44l-8 12M18 46l-2 16M40 46l6 14M48 44l12 10"/>
+          <circle class="nose-red" cx="67" cy="24" r="3"/>
+        </g>
+        <path class="sil" d="M170 40h56c8 0 12 6 12 14v4h-62z"/>
+        <path class="sil-line" d="M160 70h86c8 0 12-6 12-12"/>
+        <path class="sil-line" d="M184 58v12M226 58v12"/>
+        <circle class="sil" cx="198" cy="26" r="9"/>
+        <path class="sil" d="M188 40c0-12 22-12 22 0z"/>
+        <path class="sil" d="M190 20l8-14 10 12z"/>
+        <rect class="sil" x="212" y="26" width="20" height="16" rx="3"/>
+      </g>
+    </g>
+  </svg>
+</div>
+
+<!-- ============ The snowy German village ============ -->
+<div class="village" aria-hidden="true">
+  <svg class="village-svg" viewBox="0 0 1600 600" preserveAspectRatio="xMidYMax slice">
+    <path class="v-hill-far" d="M0 350C180 312 360 322 520 344c180 24 340-30 520-18 180 12 340-30 560 0v274H0z"/>
+    <use href="#v-house-a" x="70" y="282" width="56" height="72"/>
+    <use href="#v-house-b" x="150" y="270" width="44" height="80"/>
+    <use href="#v-house-a" x="420" y="290" width="52" height="66"/>
+    <use href="#v-house-b" x="620" y="292" width="40" height="72"/>
+    <use href="#v-house-a" x="860" y="276" width="56" height="72"/>
+    <use href="#v-house-a" x="1290" y="268" width="56" height="72"/>
+    <use href="#v-house-b" x="1490" y="276" width="40" height="72"/>
+    <g class="church">
+      <rect class="v-wall" x="1112" y="200" width="56" height="160"/>
+      <path class="v-roof" d="M1104 206 1140 86l36 120z"/>
+      <path class="v-roof-snow" d="M1140 86l10 32c-4 2-6-2-10 0s-6-2-10 0z"/>
+      <circle class="v-clock" cx="1140" cy="238" r="15"/>
+      <path class="v-hand" d="M1140 238v-11M1140 238l-7-3"/>
+      <rect class="v-win w2" x="1132" y="284" width="16" height="30" rx="8"/>
+      <path class="v-cross" d="M1140 68v20M1133 75h14"/>
+    </g>
+    <path class="v-snow-shade" d="M0 440c260-40 520-20 760-8s520-28 840-8v176H0z"/>
+    <use href="#v-pine" x="330" y="300" width="80" height="128"/>
+    <use href="#v-pine" x="1530" y="296" width="70" height="112"/>
+    <use href="#v-house-a" x="20" y="292" width="140" height="180"/>
+    <use href="#v-house-b" x="180" y="282" width="100" height="182"/>
+    <use href="#v-house-a" x="1250" y="288" width="140" height="180"/>
+    <use href="#v-house-b" x="1410" y="292" width="96" height="174"/>
+    <use href="#v-pine" x="270" y="350" width="70" height="112"/>
+    <use href="#v-lantern" x="560" y="290" width="44" height="146"/>
+    <use href="#v-lantern" x="1190" y="300" width="44" height="146"/>
+
+    <!-- The big Christmas tree on the square -->
+    <g class="big-tree">
+      <use href="#v-pine" x="880" y="196" width="170" height="272"/>
+      <path class="garland" d="M935 288c20 14 40 14 60 0M915 344c36 22 64 22 100 0M898 404c50 28 84 28 134 0"/>
+      <circle class="bulb b1" cx="945" cy="294" r="4"/><circle class="bulb b2" cx="965" cy="298" r="4"/><circle class="bulb b3" cx="985" cy="294" r="4"/>
+      <circle class="bulb b2" cx="925" cy="352" r="4"/><circle class="bulb b3" cx="950" cy="360" r="4"/><circle class="bulb b1" cx="980" cy="360" r="4"/><circle class="bulb b2" cx="1005" cy="352" r="4"/>
+      <circle class="bulb b3" cx="910" cy="412" r="4"/><circle class="bulb b1" cx="940" cy="422" r="4"/><circle class="bulb b2" cx="965" cy="425" r="4"/><circle class="bulb b3" cx="990" cy="422" r="4"/><circle class="bulb b1" cx="1020" cy="412" r="4"/>
+      <path class="tree-star" d="M965 178l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/>
+    </g>
+    <path class="v-snow" d="M0 476c300-24 560-12 820 2s520-36 780-18v140H0z"/>
+
+    <!-- Presents under the tree -->
+    <g class="presents">
+      <rect class="p-red" x="900" y="452" width="40" height="34" rx="3"/><path class="p-ribbon" d="M920 452v34M900 466h40"/>
+      <rect class="p-green" x="946" y="462" width="30" height="26" rx="3"/><path class="p-ribbon" d="M961 462v26M946 474h30"/>
+      <rect class="p-gold" x="982" y="448" width="44" height="40" rx="3"/><path class="p-ribbon-red" d="M1004 448v40M982 466h44"/>
+    </g>
+
+    <!-- Snowman -->
+    <g class="snowman">
+      <circle class="sm-body" cx="720" cy="486" r="34"/>
+      <circle class="sm-body" cx="720" cy="436" r="24"/>
+      <circle class="sm-body" cx="720" cy="400" r="17"/>
+      <path class="sm-scarf" d="M703 414c10 6 24 6 34 0l2 8c-12 6-26 6-38 0z"/>
+      <path class="sm-scarf" d="M728 420l4 20 8-2-4-18z"/>
+      <path class="sm-hat" d="M703 388h34v-6h-6v-22h-22v22h-6z"/>
+      <path class="sm-nose" d="M722 400l18 4-18 3z"/>
+      <circle class="sm-coal" cx="714" cy="396" r="2.2"/><circle class="sm-coal" cx="726" cy="396" r="2.2"/>
+      <circle class="sm-coal" cx="720" cy="432" r="2.4"/><circle class="sm-coal" cx="720" cy="446" r="2.4"/>
+      <path class="sm-arm" d="M697 436l-26-16M676 423l-6-10M743 436l26-18M764 421l4-10"/>
+    </g>
+  </svg>
+</div>
+
+<canvas class="snow-canvas" id="snow" aria-hidden="true"></canvas>
+
+<noscript>
+  <p class="noscript">Dieses Spiel braucht JavaScript. Bitte aktiviere JavaScript in deinem Browser, um das Abenteuer zu starten.</p>
+</noscript>
+
+<main id="app">
+
+  <!-- ============ START SCREEN ============ -->
+  <section class="screen screen-start" id="screen-start" aria-labelledby="start-title">
+    <div class="container start-inner">
+      <div class="start-text">
+        <h1 id="start-title" class="game-title">WEIHNACHTS-ESCAPE-ROOM</h1>
+        <p class="game-subtitle">Das Geheimnis der verschwundenen Weihnachtsnacht</p>
+        <p class="game-story">Am 24. Dezember sind in einem kleinen, verschneiten Städtchen alle Uhren stehen geblieben. Der Brief an den Weihnachtsmann ist verschwunden, und an der Tür seiner Werkstatt steht ein rätselhafter Code. Löst sechs Rätsel und rettet Weihnachten!</p>
+        <div class="start-actions">
+          <button class="btn btn-primary btn-xl" type="button" id="btn-start">SPIEL STARTEN</button>
+          <button class="btn btn-outline btn-xl" type="button" id="btn-rules">SPIELREGELN</button>
+        </div>
+        <div class="start-resume" id="start-resume" hidden>
+          <p>Ihr habt schon ein Spiel angefangen.</p>
+          <button class="btn btn-glass" type="button" id="btn-new">Neues Spiel beginnen</button>
+        </div>
+      </div>
+      <div class="hero-santa-wrap" aria-hidden="true">
+        <svg class="hero-santa" viewBox="0 0 300 380">
+          <g transform="translate(140 370)"><g class="santa">
+            <g class="santa-arm-back">
+              <path class="s-red-dark" d="M-34 -206c-40 18-50 52-48 80l20 4c0-28 8-50 34-62z"/>
+              <circle class="s-fur" cx="-72" cy="-124" r="14"/>
+              <circle class="s-mitten" cx="-73" cy="-106" r="13"/>
+            </g>
+            <g class="santa-leg santa-leg-back">
+              <rect class="s-red-dark" x="-36" y="-104" width="32" height="84" rx="12"/>
+              <path class="s-boot" d="M-40-28h36v10h16q10 0 10 9v9h-62z"/>
+            </g>
+            <g class="santa-leg santa-leg-front">
+              <rect class="s-red" x="4" y="-104" width="32" height="84" rx="12"/>
+              <path class="s-boot" d="M0-28h36v10h16q10 0 10 9v9H0z"/>
+            </g>
+            <g class="santa-upper">
+              <ellipse class="s-red" cx="6" cy="-164" rx="76" ry="82"/>
+              <path class="s-fur" d="M-72-118c48 22 104 22 152 0l2 20c-50 26-106 26-156 0z"/>
+              <rect class="s-belt" x="-72" y="-160" width="156" height="20" rx="4"/>
+              <rect class="s-buckle" x="40" y="-164" width="26" height="28" rx="4"/>
+              <path class="s-fur" d="M46-238q8 66 4 126l14-2q4-62-4-124z"/>
+              <circle class="s-gold" cx="58" cy="-196" r="4"/>
+              <g class="santa-head">
+                <circle class="s-skin" cx="-2" cy="-256" r="9"/>
+                <circle class="s-skin" cx="22" cy="-258" r="31"/>
+                <path class="s-red" d="M-26-276C-18-322 36-336 70-292l-6 20z"/>
+                <path class="s-red" d="M-8-306C-40-328-78-310-82-276l15 3c3-24 26-34 50-20z"/>
+                <circle class="s-fur" cx="-76" cy="-270" r="14"/>
+                <rect class="s-fur" x="-30" y="-292" width="104" height="22" rx="11"/>
+                <g class="santa-eye-g"><ellipse class="s-eye" cx="36" cy="-262" rx="4" ry="6"/></g>
+                <path class="s-brow" d="M27-276q9-8 19-1"/>
+                <circle class="s-cheek santa-cheek" cx="44" cy="-246" r="8"/>
+                <g class="santa-jaw">
+                  <path class="s-fur" d="M-6-250c-6 48 24 74 52 64 22-8 34-30 30-60-14 8-56 12-82-4z"/>
+                  <ellipse class="s-mouth santa-mouth" cx="50" cy="-232" rx="12" ry="9"/>
+                </g>
+                <path class="s-fur" d="M30-244c10-12 22-8 26-2 6-6 18-8 26 4-10 8-20 6-26 0-6 6-18 8-26-2z"/>
+                <circle class="s-nose" cx="57" cy="-254" r="8.5"/>
+                <circle class="santa-bite-point" cx="62" cy="-232" r="1"/>
+              </g>
+              <g class="santa-arm">
+                <path class="s-red" d="M22-216c44 6 64 38 66 62l-22 6c-4-22-18-40-46-46z"/>
+                <circle class="s-fur" cx="78" cy="-146" r="15"/>
+                <circle class="s-mitten" cx="80" cy="-128" r="13"/>
+              </g>
+            </g>
+          </g></g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ GAME SCREEN ============ -->
+  <section class="screen screen-game" id="screen-game" aria-label="Spiel" hidden>
+    <header class="hud">
+      <div class="container hud-inner">
+        <p class="hud-mark">Weihnachts-Escape-Room</p>
+        <ol class="level-track" aria-label="Rätsel">
+          <li class="track-dot" data-dot="1"><span class="visually-hidden">Rätsel </span>1</li>
+          <li class="track-dot" data-dot="2"><span class="visually-hidden">Rätsel </span>2</li>
+          <li class="track-dot" data-dot="3"><span class="visually-hidden">Rätsel </span>3</li>
+          <li class="track-dot" data-dot="4"><span class="visually-hidden">Rätsel </span>4</li>
+          <li class="track-dot" data-dot="5"><span class="visually-hidden">Rätsel </span>5</li>
+          <li class="track-dot" data-dot="6"><span class="visually-hidden">Rätsel </span>6</li>
+        </ol>
+        <div class="hud-stats">
+          <div class="hud-stat">
+            <svg class="icon" aria-hidden="true"><use href="#i-star"/></svg>
+            <span class="hud-label">Punkte</span>
+            <span class="num hud-value" id="hud-score" aria-live="polite">0</span>
+          </div>
+        </div>
+        <div class="progress" aria-hidden="false">
+          <div class="progress-bar" role="progressbar" aria-label="Fortschritt" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="progress">
+            <span class="progress-fill" id="progress-fill"></span>
+          </div>
+          <span class="progress-text num" id="progress-text">0 %</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="container game-grid">
+      <aside class="house-panel" aria-labelledby="house-title">
+        <h2 class="house-title" id="house-title">Euer Lebkuchenhaus</h2>
+        <div class="house-stage">
+          <canvas class="house-snow" id="house-snow" aria-hidden="true"></canvas>
+          <svg class="house" id="house" viewBox="0 0 320 300" role="img" aria-label="Ein Lebkuchenhaus, das mit jedem gelösten Rätsel schöner wird">
+            <g class="house-body">
+              <ellipse class="h-snow" cx="160" cy="276" rx="150" ry="20"/>
+              <rect class="h-ginger-dark" x="204" y="66" width="30" height="64" rx="3"/>
+              <path class="h-ginger" d="M60 146 160 60l100 86v124H60z"/>
+              <circle class="h-dot" cx="80" cy="245" r="2.5"/><circle class="h-dot" cx="240" cy="250" r="2.5"/><circle class="h-dot" cx="128" cy="160" r="2.5"/><circle class="h-dot" cx="196" cy="160" r="2.5"/><circle class="h-dot" cx="76" cy="160" r="2.5"/><circle class="h-dot" cx="246" cy="214" r="2.5"/>
+              <path class="h-ginger-dark" d="M26 160 160 40l134 120-16 10L160 64 42 170z"/>
+              <circle class="h-window-off" cx="160" cy="112" r="15"/>
+              <rect class="h-window-off" x="82" y="178" width="44" height="40" rx="4"/>
+              <rect class="h-window-off" x="194" y="178" width="44" height="40" rx="4"/>
+              <path class="h-door" d="M138 270v-46a22 22 0 0 1 44 0v46z"/>
+              <circle class="h-knob" cx="173" cy="248" r="3"/>
+            </g>
+
+            <!-- Snow on the roof: a little more after every solved riddle -->
+            <g class="roof-snow">
+              <path class="roof-snow-line" d="M22 159 160 37l138 122"/>
+              <path class="snow-lump lump-chimney" d="M200 68h38c1-9-6-13-12-11-4-6-12-6-16 0-6-2-11 3-10 11z"/>
+              <circle class="snow-lump lump-a" cx="30" cy="156" r="9"/>
+              <circle class="snow-lump lump-a" cx="290" cy="156" r="9"/>
+              <circle class="snow-lump lump-b" cx="92" cy="98" r="10"/>
+              <circle class="snow-lump lump-b" cx="228" cy="98" r="10"/>
+              <circle class="snow-lump lump-b" cx="160" cy="40" r="11"/>
+              <path class="snow-lump lump-c" d="M26 162c-2 10 6 14 8 6 2 10 10 8 8-2zM286 162c2 10-6 14-8 6-2 10-10 8-8-2z"/>
+            </g>
+
+            <!-- Stage 1: windows light up -->
+            <g class="deco s1">
+              <circle class="h-glow" cx="104" cy="198" r="44"/>
+              <circle class="h-glow" cx="216" cy="198" r="44"/>
+              <circle class="h-window-lit flick-a" cx="160" cy="112" r="15"/>
+              <rect class="h-window-lit flick-b" x="82" y="178" width="44" height="40" rx="4"/>
+              <rect class="h-window-lit flick-c" x="194" y="178" width="44" height="40" rx="4"/>
+            </g>
+            <!-- Stage 2: icing on the roof and windows -->
+            <g class="deco s2">
+              <path class="h-icing-line" d="M40 166c6 8 12 8 16 0 4 8 10 8 14 0 4 8 10 8 14 0 4 8 10 8 14 0 4 8 10 8 14 0 4 8 10 8 14 0M280 166c-6 8-12 8-16 0-4 8-10 8-14 0-4 8-10 8-14 0-4 8-10 8-14 0-4 8-10 8-14 0-4 8-10 8-14 0"/>
+              <path class="h-icing-stroke" d="M28 158 160 40l132 118"/>
+              <path class="h-icing-stroke-thin" d="M104 178v40M82 198h44M216 178v40M194 198h44M145 112h30M160 97v30"/>
+              <rect class="h-icing-frame" x="82" y="178" width="44" height="40" rx="4"/>
+              <rect class="h-icing-frame" x="194" y="178" width="44" height="40" rx="4"/>
+              <path class="h-icing-stroke-thin" d="M138 224a22 22 0 0 1 44 0"/>
+            </g>
+            <!-- Stage 3: candies and gumdrops -->
+            <g class="deco s3">
+              <g class="pop" style="--i:0"><path class="h-candy-red" d="M58 140a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:1"><path class="h-candy-green" d="M86 115a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:2"><path class="h-candy-gold" d="M114 90a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:3"><path class="h-candy-gold" d="M186 90a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:4"><path class="h-candy-green" d="M214 115a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:5"><path class="h-candy-red" d="M242 140a10 10 0 0 1 20 0z"/></g>
+              <g class="pop" style="--i:6"><circle class="h-candy-red" cx="76" cy="244" r="9"/><path class="h-icing-stroke-thin" d="M70 238l12 12M82 238l-12 12"/></g>
+              <g class="pop" style="--i:7"><circle class="h-candy-green" cx="244" cy="244" r="9"/><path class="h-icing-stroke-thin" d="M238 238l12 12M250 238l-12 12"/></g>
+              <g class="pop" style="--i:8"><circle class="h-candy-gold" cx="160" cy="150" r="7"/></g>
+            </g>
+            <!-- Stage 4: a string of lights -->
+            <g class="deco s4">
+              <path class="h-garland" d="M44 176c30 18 52 18 80 2 12 10 24 10 36 0 12 10 24 10 36 0 28 16 50 16 80-2"/>
+              <circle class="h-bulb b1" cx="58" cy="184" r="5"/><circle class="h-bulb b2" cx="80" cy="190" r="5"/><circle class="h-bulb b3" cx="104" cy="187" r="5"/>
+              <circle class="h-bulb b1" cx="136" cy="184" r="5"/><circle class="h-bulb b2" cx="160" cy="180" r="5"/><circle class="h-bulb b3" cx="184" cy="184" r="5"/>
+              <circle class="h-bulb b1" cx="216" cy="187" r="5"/><circle class="h-bulb b2" cx="240" cy="190" r="5"/><circle class="h-bulb b3" cx="262" cy="184" r="5"/>
+            </g>
+            <!-- Stage 5: candy canes and a wreath -->
+            <g class="deco s5">
+              <circle class="h-glow" cx="160" cy="236" r="40"/>
+              <path class="h-door-lit" d="M144 240a16 16 0 0 1 32 0z"/>
+              <path class="h-cane" d="M118 270v-46c0-12 16-12 16 0"/>
+              <path class="h-cane-stripe" d="M118 270v-46c0-12 16-12 16 0"/>
+              <path class="h-cane" d="M202 270v-46c0-12-16-12-16 0"/>
+              <path class="h-cane-stripe" d="M202 270v-46c0-12-16-12-16 0"/>
+              <circle class="h-wreath" cx="160" cy="226" r="11"/>
+              <path class="h-candy-red" d="M154 236l6-4 6 4-6 4z"/>
+            </g>
+            <!-- Stage 6: snow on the roof, smoke and the star -->
+            <g class="deco s6">
+              <circle class="h-smoke sm1" cx="219" cy="50" r="8"/>
+              <circle class="h-smoke sm2" cx="224" cy="38" r="10"/>
+              <circle class="h-smoke sm3" cx="216" cy="24" r="12"/>
+              <g class="h-star-g"><path class="h-star" d="M160 10l7 15 16 2-12 11 3 16-14-8-14 8 3-16-12-11 16-2z"/></g>
+              <path class="h-sparkle sp1" d="M40 80l3 9 9 3-9 3-3 9-3-9-9-3 9-3z"/>
+              <path class="h-sparkle sp2" d="M282 92l2.5 7.5 7.5 2.5-7.5 2.5-2.5 7.5-2.5-7.5-7.5-2.5 7.5-2.5z"/>
+            </g>
+          </svg>
+        </div>
+        <p class="house-caption" id="house-caption">Noch ganz schlicht. Löst das erste Rätsel.</p>
+      </aside>
+
+      <div class="levels" id="levels">
+
+        <!-- LEVEL 1 -->
+        <article class="level card" id="level-1" data-level="1" hidden aria-labelledby="l1-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">1</span>
+            <h2 class="level-title" id="l1-title"><span class="visually-hidden">Rätsel 1: </span>Der Tatort</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-search"/></svg></span>
+          </header>
+          <p class="level-intro">Auf dem Tisch in der Werkstatt liegt ein Zettel:</p>
+          <blockquote class="note-paper">„Ich habe die Geschenke nicht gestohlen. Aber jemand lügt. Sucht die Person, die gestern nicht zu Hause war.“</blockquote>
+
+          <ul class="suspects" aria-label="Die Verdächtigen">
+            <li class="suspect">
+              <span class="suspect-avatar av-red" aria-hidden="true">A</span>
+              <div><p class="suspect-name">Anna</p><p class="suspect-quote">„Ich habe gestern Plätzchen gebacken.“</p></div>
+            </li>
+            <li class="suspect">
+              <span class="suspect-avatar av-green" aria-hidden="true">M</span>
+              <div><p class="suspect-name">Max</p><p class="suspect-quote">„Ich war gestern im Kino.“</p></div>
+            </li>
+            <li class="suspect">
+              <span class="suspect-avatar av-gold" aria-hidden="true">L</span>
+              <div><p class="suspect-name">Lisa</p><p class="suspect-quote">„Ich habe einen Weihnachtsfilm gesehen.“</p></div>
+            </li>
+            <li class="suspect">
+              <span class="suspect-avatar av-cream" aria-hidden="true">P</span>
+              <div><p class="suspect-name">Paul</p><p class="suspect-quote">„Ich habe meiner Mutter geholfen.“</p></div>
+            </li>
+          </ul>
+
+          <fieldset class="task" data-part="1a">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Aufgabe A: Übersetzt den Zettel ins Russische.</legend>
+            <label class="visually-hidden" for="in-1a">Übersetzung des Zettels</label>
+            <textarea class="field" id="in-1a" rows="3" placeholder="Eure Übersetzung …" data-save></textarea>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Achtet auf die Schlüsselwörter Geschenke, lügt, gestern und zu Hause.</span></p>
+          </fieldset>
+
+          <fieldset class="task" data-part="1b">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Aufgabe B: Was müsst ihr von den Verdächtigen herausfinden?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="q1b" value="essen" data-save> <span>Was sie gestern gegessen haben</span></label>
+              <label class="choice"><input type="radio" name="q1b" value="ort" data-save> <span>Wo sie gestern waren: zu Hause oder nicht</span></label>
+              <label class="choice"><input type="radio" name="q1b" value="geschenke" data-save> <span>Wer die meisten Geschenke bekommen hat</span></label>
+              <label class="choice"><input type="radio" name="q1b" value="film" data-save> <span>Welchen Film sie zuletzt gesehen haben</span></label>
+            </div>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Lest den letzten Satz auf dem Zettel noch einmal.</span></p>
+          </fieldset>
+
+          <fieldset class="task" data-part="1c">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Aufgabe C: Wer war gestern nicht zu Hause?</legend>
+            <div class="choices choices-row">
+              <label class="choice"><input type="radio" name="q1c" value="anna" data-save> <span>Anna</span></label>
+              <label class="choice"><input type="radio" name="q1c" value="max" data-save> <span>Max</span></label>
+              <label class="choice"><input type="radio" name="q1c" value="lisa" data-save> <span>Lisa</span></label>
+              <label class="choice"><input type="radio" name="q1c" value="paul" data-save> <span>Paul</span></label>
+            </div>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Plätzchen backen, einen Film sehen, der Mutter helfen: Das geht alles zu Hause. Was nicht?</span></p>
+          </fieldset>
+
+          <fieldset class="task" data-part="1d">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Zusatzaufgabe D: Stellt jeder Person eine Frage im Perfekt.</legend>
+            <div class="field-grid">
+              <label class="field-label" for="in-1d-anna">Frage an Anna</label>
+              <input class="field" id="in-1d-anna" type="text" autocomplete="off" placeholder="Eure Frage im Perfekt …" data-save>
+              <label class="field-label" for="in-1d-max">Frage an Max</label>
+              <input class="field" id="in-1d-max" type="text" autocomplete="off" placeholder="Eure Frage im Perfekt …" data-save>
+              <label class="field-label" for="in-1d-lisa">Frage an Lisa</label>
+              <input class="field" id="in-1d-lisa" type="text" autocomplete="off" placeholder="Eure Frage im Perfekt …" data-save>
+              <label class="field-label" for="in-1d-paul">Frage an Paul</label>
+              <input class="field" id="in-1d-paul" type="text" autocomplete="off" placeholder="Eure Frage im Perfekt …" data-save>
+            </div>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Jede Frage braucht ein Hilfsverb (haben oder sein), ein Partizip II am Ende und ein Fragezeichen.</span></p>
+          </fieldset>
+
+          <div class="level-actions">
+            <button class="btn btn-primary" type="button" data-check="1">Antworten prüfen</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- LEVEL 2 -->
+        <article class="level card" id="level-2" data-level="2" hidden aria-labelledby="l2-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">2</span>
+            <h2 class="level-title" id="l2-title"><span class="visually-hidden">Rätsel 2: </span>Der Grammatik-Code</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-puzzle"/></svg></span>
+          </header>
+          <p class="level-intro">Die Tür der Werkstatt ist verschlossen. Prüft jeden Satz: Ist er richtig oder hat er einen Fehler? Korrigiert die falschen Sätze. Jeder gelöste Satz verrät einen Buchstaben des geheimen Codeworts.</p>
+          <p class="level-meta">Geprüft werden Konjunktiv II, Perfekt, Wortstellung und Nebensätze.</p>
+
+          <div class="code-lock" aria-label="Das geheime Codewort">
+            <svg class="icon code-lock-icon" aria-hidden="true"><use href="#i-lock"/></svg>
+            <span class="code-slot" data-slot-letter="0">?</span>
+            <span class="code-slot" data-slot-letter="1">?</span>
+            <span class="code-slot" data-slot-letter="2">?</span>
+            <span class="code-slot" data-slot-letter="3">?</span>
+            <span class="code-slot" data-slot-letter="4">?</span>
+          </div>
+
+          <ol class="sentences">
+            <li class="sentence task" data-part="2-1" data-sentence="1">
+              <p class="sentence-text">Wenn ich reich wäre, ich würde viele Geschenke kaufen.</p>
+              <div class="seg" role="radiogroup" aria-label="Satz 1 bewerten">
+                <label class="seg-opt"><input type="radio" name="s1" value="ok" data-save><span>Richtig</span></label>
+                <label class="seg-opt"><input type="radio" name="s1" value="fix" data-save><span>Hat einen Fehler</span></label>
+              </div>
+              <div class="sentence-fix" hidden>
+                <label class="field-label" for="in-s1">Korrigierter Satz</label>
+                <input class="field" id="in-s1" type="text" autocomplete="off" data-save>
+              </div>
+              <div class="sentence-actions">
+                <button class="btn btn-small" type="button" data-sentence-check="1">Prüfen</button>
+                <p class="feedback feedback-inline" role="status" aria-live="polite"></p>
+              </div>
+              <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Nach einem Nebensatz mit „wenn“ steht im Hauptsatz das Verb zuerst.</span></p>
+            </li>
+            <li class="sentence task" data-part="2-2" data-sentence="2">
+              <p class="sentence-text">Gestern habe ich meine Freundin gesehen.</p>
+              <div class="seg" role="radiogroup" aria-label="Satz 2 bewerten">
+                <label class="seg-opt"><input type="radio" name="s2" value="ok" data-save><span>Richtig</span></label>
+                <label class="seg-opt"><input type="radio" name="s2" value="fix" data-save><span>Hat einen Fehler</span></label>
+              </div>
+              <div class="sentence-fix" hidden>
+                <label class="field-label" for="in-s2">Korrigierter Satz</label>
+                <input class="field" id="in-s2" type="text" autocomplete="off" data-save>
+              </div>
+              <div class="sentence-actions">
+                <button class="btn btn-small" type="button" data-sentence-check="2">Prüfen</button>
+                <p class="feedback feedback-inline" role="status" aria-live="polite"></p>
+              </div>
+              <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Prüft Hilfsverb, Partizip und die Position des Verbs. Manchmal ist alles in Ordnung.</span></p>
+            </li>
+            <li class="sentence task" data-part="2-3" data-sentence="3">
+              <p class="sentence-text">Obwohl es kalt war, wir gingen spazieren.</p>
+              <div class="seg" role="radiogroup" aria-label="Satz 3 bewerten">
+                <label class="seg-opt"><input type="radio" name="s3" value="ok" data-save><span>Richtig</span></label>
+                <label class="seg-opt"><input type="radio" name="s3" value="fix" data-save><span>Hat einen Fehler</span></label>
+              </div>
+              <div class="sentence-fix" hidden>
+                <label class="field-label" for="in-s3">Korrigierter Satz</label>
+                <input class="field" id="in-s3" type="text" autocomplete="off" data-save>
+              </div>
+              <div class="sentence-actions">
+                <button class="btn btn-small" type="button" data-sentence-check="3">Prüfen</button>
+                <p class="feedback feedback-inline" role="status" aria-live="polite"></p>
+              </div>
+              <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Der Nebensatz mit „obwohl“ steht vorne. Wo steht dann das Verb im Hauptsatz?</span></p>
+            </li>
+            <li class="sentence task" data-part="2-4" data-sentence="4">
+              <p class="sentence-text">Meine Eltern haben einen Weihnachtsbaum gekauft.</p>
+              <div class="seg" role="radiogroup" aria-label="Satz 4 bewerten">
+                <label class="seg-opt"><input type="radio" name="s4" value="ok" data-save><span>Richtig</span></label>
+                <label class="seg-opt"><input type="radio" name="s4" value="fix" data-save><span>Hat einen Fehler</span></label>
+              </div>
+              <div class="sentence-fix" hidden>
+                <label class="field-label" for="in-s4">Korrigierter Satz</label>
+                <input class="field" id="in-s4" type="text" autocomplete="off" data-save>
+              </div>
+              <div class="sentence-actions">
+                <button class="btn btn-small" type="button" data-sentence-check="4">Prüfen</button>
+                <p class="feedback feedback-inline" role="status" aria-live="polite"></p>
+              </div>
+              <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Subjekt, Hilfsverb, Objekt, Partizip. Stimmt das hier nicht schon?</span></p>
+            </li>
+            <li class="sentence task" data-part="2-5" data-sentence="5">
+              <p class="sentence-text">Ich freue mich, weil Weihnachten kommt bald.</p>
+              <div class="seg" role="radiogroup" aria-label="Satz 5 bewerten">
+                <label class="seg-opt"><input type="radio" name="s5" value="ok" data-save><span>Richtig</span></label>
+                <label class="seg-opt"><input type="radio" name="s5" value="fix" data-save><span>Hat einen Fehler</span></label>
+              </div>
+              <div class="sentence-fix" hidden>
+                <label class="field-label" for="in-s5">Korrigierter Satz</label>
+                <input class="field" id="in-s5" type="text" autocomplete="off" data-save>
+              </div>
+              <div class="sentence-actions">
+                <button class="btn btn-small" type="button" data-sentence-check="5">Prüfen</button>
+                <p class="feedback feedback-inline" role="status" aria-live="polite"></p>
+              </div>
+              <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: In einem Nebensatz mit „weil“ steht das konjugierte Verb ganz am Ende.</span></p>
+            </li>
+          </ol>
+          <p class="code-result" id="code-result" hidden>Die Tür springt auf. Das Codewort lautet <strong>STERN</strong>.</p>
+        </article>
+
+        <!-- LEVEL 3 -->
+        <article class="level card" id="level-3" data-level="3" hidden aria-labelledby="l3-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">3</span>
+            <h2 class="level-title" id="l3-title"><span class="visually-hidden">Rätsel 3: </span>Wer lügt?</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-spy"/></svg></span>
+          </header>
+          <p class="level-intro">Drei Elfen erzählen, was in der Nacht passiert ist.</p>
+
+          <fieldset class="task" data-part="3a">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Wer lügt? Wählt einen Elf.</legend>
+            <div class="elves">
+              <label class="elf">
+                <input type="radio" name="elf" value="1" data-save>
+                <svg class="elf-art" viewBox="0 0 120 120" aria-hidden="true">
+                  <path class="elf-hat-red" d="M30 54 64 4l30 50z"/><circle class="elf-pom" cx="64" cy="6" r="7"/>
+                  <path class="elf-skin" d="M24 66l-14-12 18 4zM96 66l14-12-18 4z"/>
+                  <circle class="elf-skin" cx="60" cy="72" r="32"/>
+                  <rect class="elf-brim" x="26" y="48" width="68" height="12" rx="6"/>
+                  <circle class="elf-eye" cx="49" cy="72" r="3.5"/><circle class="elf-eye" cx="71" cy="72" r="3.5"/>
+                  <circle class="elf-cheek" cx="42" cy="84" r="5"/><circle class="elf-cheek" cx="78" cy="84" r="5"/>
+                  <path class="elf-mouth" d="M50 88q10 8 20 0"/>
+                </svg>
+                <span class="elf-name">Elf 1</span>
+                <span class="elf-quote">„Der Weihnachtsmann war um Mitternacht in der Werkstatt.“</span>
+              </label>
+              <label class="elf">
+                <input type="radio" name="elf" value="2" data-save>
+                <svg class="elf-art" viewBox="0 0 120 120" aria-hidden="true">
+                  <path class="elf-hat-green" d="M30 54 60 2l34 52z"/><circle class="elf-pom" cx="60" cy="4" r="7"/>
+                  <path class="elf-skin" d="M24 66l-14-12 18 4zM96 66l14-12-18 4z"/>
+                  <circle class="elf-skin" cx="60" cy="72" r="32"/>
+                  <rect class="elf-brim" x="26" y="48" width="68" height="12" rx="6"/>
+                  <circle class="elf-eye" cx="49" cy="72" r="3.5"/><circle class="elf-eye" cx="71" cy="72" r="3.5"/>
+                  <circle class="elf-cheek" cx="42" cy="84" r="5"/><circle class="elf-cheek" cx="78" cy="84" r="5"/>
+                  <path class="elf-mouth" d="M52 90h16"/>
+                </svg>
+                <span class="elf-name">Elf 2</span>
+                <span class="elf-quote">„Ich habe um Mitternacht niemanden in der Werkstatt gesehen.“</span>
+              </label>
+              <label class="elf">
+                <input type="radio" name="elf" value="3" data-save>
+                <svg class="elf-art" viewBox="0 0 120 120" aria-hidden="true">
+                  <path class="elf-hat-gold" d="M30 54 56 6l38 48z"/><circle class="elf-pom" cx="56" cy="8" r="7"/>
+                  <path class="elf-skin" d="M24 66l-14-12 18 4zM96 66l14-12-18 4z"/>
+                  <circle class="elf-skin" cx="60" cy="72" r="32"/>
+                  <rect class="elf-brim" x="26" y="48" width="68" height="12" rx="6"/>
+                  <circle class="elf-eye" cx="49" cy="72" r="3.5"/><circle class="elf-eye" cx="71" cy="72" r="3.5"/>
+                  <circle class="elf-cheek" cx="42" cy="84" r="5"/><circle class="elf-cheek" cx="78" cy="84" r="5"/>
+                  <path class="elf-mouth" d="M50 92q10-6 20 0"/>
+                </svg>
+                <span class="elf-name">Elf 3</span>
+                <span class="elf-quote">„Niemand war um Mitternacht in der Werkstatt.“</span>
+              </label>
+            </div>
+            <div class="facts">
+              <p><strong>Bekannt ist:</strong> Um Mitternacht war niemand in der Werkstatt. Nur ein Elf sagt nicht die Wahrheit.</p>
+            </div>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Vergleicht jede Aussage mit dem, was bekannt ist. Welche Aussage passt nicht dazu?</span></p>
+          </fieldset>
+
+          <fieldset class="task" data-part="3b">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>Begründet eure Antwort auf Deutsch.</legend>
+            <label class="visually-hidden" for="in-3b">Begründung</label>
+            <textarea class="field" id="in-3b" rows="3" placeholder="Der Elf lügt, weil …" data-save></textarea>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Schreibt mindestens vier Wörter auf Deutsch und erwähnt, was um Mitternacht in der Werkstatt war.</span></p>
+          </fieldset>
+
+          <div class="level-actions">
+            <button class="btn btn-primary" type="button" data-check="3">Antwort prüfen</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- LEVEL 4 -->
+        <article class="level card" id="level-4" data-level="4" hidden aria-labelledby="l4-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">4</span>
+            <h2 class="level-title" id="l4-title"><span class="visually-hidden">Rätsel 4: </span>Das geheime Tagebuch</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-gift"/></svg></span>
+          </header>
+          <p class="level-intro">In einem alten Tagebuch findet ihr eine verschlüsselte Nachricht:</p>
+          <div class="diary">
+            <p class="diary-cipher" lang="en">Uifsf jt b tfdsfu voefs uif usff.</p>
+          </div>
+          <p class="level-meta">Hinweis: Jeder englische Buchstabe wurde um eine Stelle im Alphabet nach vorne verschoben. Schiebt ihn um eine Stelle zurück.</p>
+          <button class="btn btn-glass btn-small" type="button" id="btn-alphabet" aria-expanded="false" aria-controls="alphabet">Entschlüsselungshilfe zeigen</button>
+          <div class="alphabet" id="alphabet" hidden>
+            <p class="alphabet-note">Obere Reihe: Buchstabe im Tagebuch. Untere Reihe: echter Buchstabe.</p>
+            <div class="alphabet-grid" id="alphabet-grid"></div>
+          </div>
+
+          <fieldset class="task" data-part="4a">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>1. Entschlüsselt die Nachricht (auf Englisch).</legend>
+            <label class="visually-hidden" for="in-4a">Entschlüsselte Nachricht</label>
+            <input class="field" id="in-4a" type="text" autocomplete="off" lang="en" placeholder="Die geheime Nachricht …" data-save>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Das erste Wort beginnt mit T, denn U wird zu T.</span></p>
+          </fieldset>
+          <fieldset class="task" data-part="4b">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>2. Übersetzt die Nachricht ins Deutsche.</legend>
+            <label class="visually-hidden" for="in-4b">Übersetzung ins Deutsche</label>
+            <input class="field" id="in-4b" type="text" autocomplete="off" placeholder="Auf Deutsch …" data-save>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: „There is“ heißt auf Deutsch „es gibt“. Der Baum ist hier der Weihnachtsbaum.</span></p>
+          </fieldset>
+
+          <div class="level-actions">
+            <button class="btn btn-primary" type="button" data-check="4">Antworten prüfen</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- LEVEL 5 -->
+        <article class="level card level-sepia" id="level-5" data-level="5" hidden aria-labelledby="l5-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">5</span>
+            <h2 class="level-title" id="l5-title"><span class="visually-hidden">Rätsel 5: </span>Die Zeitreise</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-clock"/></svg></span>
+          </header>
+          <p class="level-intro">Ein Wirbel aus Schneeflocken, und plötzlich steht ihr in Deutschland im Jahr 1890. Um zurückzukommen, müsst ihr die Sätze in die richtige Zeitform bringen.</p>
+          <p class="year-stamp" aria-hidden="true">1890</p>
+
+          <fieldset class="task" data-part="5-1">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>„Ich kaufe ein Geschenk.“ Ins Perfekt</legend>
+            <label class="visually-hidden" for="in-5-1">Satz 1 im Perfekt</label>
+            <input class="field" id="in-5-1" type="text" autocomplete="off" placeholder="Im Perfekt …" data-save>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: haben + Partizip II. Das Partizip von „kaufen“ beginnt mit „ge-“.</span></p>
+          </fieldset>
+          <fieldset class="task" data-part="5-2">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>„Wir feiern Weihnachten.“ Ins Präteritum</legend>
+            <label class="visually-hidden" for="in-5-2">Satz 2 im Präteritum</label>
+            <input class="field" id="in-5-2" type="text" autocomplete="off" placeholder="Im Präteritum …" data-save>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Regelmäßige Verben bekommen im Präteritum „-te-“: wir mach-te-n.</span></p>
+          </fieldset>
+          <fieldset class="task" data-part="5-3">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>„Der Weihnachtsmann bringt Geschenke.“ Ins Perfekt</legend>
+            <label class="visually-hidden" for="in-5-3">Satz 3 im Perfekt</label>
+            <input class="field" id="in-5-3" type="text" autocomplete="off" placeholder="Im Perfekt …" data-save>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: „bringen“ ist unregelmäßig. Denkt an „gedacht“ von „denken“.</span></p>
+          </fieldset>
+          <fieldset class="task" data-part="5-4">
+            <legend class="task-title"><span class="task-state" aria-hidden="true"></span>„Ich würde nach Berlin fahren.“ Übersetzt ins Russische und erklärt die Verbform.</legend>
+            <div class="field-grid">
+              <label class="field-label" for="in-5-4a">Übersetzung ins Russische</label>
+              <input class="field" id="in-5-4a" type="text" autocomplete="off" lang="ru" placeholder="По-русски …" data-save>
+              <label class="field-label" for="in-5-4b">Welche Verbform ist das?</label>
+              <input class="field" id="in-5-4b" type="text" autocomplete="off" placeholder="Die Form heißt …" data-save>
+            </div>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: „würde“ + Infinitiv beschreibt etwas, das nicht wirklich passiert. Im Russischen hilft das Wort „бы“.</span></p>
+          </fieldset>
+
+          <div class="level-actions">
+            <button class="btn btn-primary" type="button" data-check="5">Antworten prüfen</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+
+        <!-- LEVEL 6 -->
+        <article class="level card" id="level-6" data-level="6" hidden aria-labelledby="l6-title">
+          <header class="level-head">
+            <span class="level-num" aria-hidden="true">6</span>
+            <h2 class="level-title" id="l6-title"><span class="visually-hidden">Rätsel 6: </span>Die verbotene Geschichte</h2>
+            <span class="level-icon" aria-hidden="true"><svg class="icon"><use href="#i-quill"/></svg></span>
+          </header>
+          <p class="level-intro">Das letzte Rätsel. Erzählt eine Geschichte über die Silvesternacht, mit mindestens acht Sätzen.</p>
+
+          <fieldset class="task task-story" data-part="6">
+            <legend class="visually-hidden">Eure Geschichte</legend>
+            <label class="field-label" for="in-6">Eure Geschichte</label>
+            <textarea class="field field-story" id="in-6" rows="10" placeholder="In der Silvesternacht …" data-save></textarea>
+            <ul class="rules-live" aria-label="Bedingungen">
+              <li data-rule="sentences"><span class="rule-mark" aria-hidden="true"></span><span>Mindestens 8 Sätze</span><span class="rule-count num" data-count="sentences">0 von 8</span></li>
+              <li data-rule="forbidden"><span class="rule-mark" aria-hidden="true"></span><span>Ohne die Wörter Weihnachten, Geschenk und Schnee</span><span class="rule-count" data-count="forbidden"></span></li>
+              <li data-rule="perfekt"><span class="rule-mark" aria-hidden="true"></span><span>Mindestens ein Satz im Perfekt</span></li>
+              <li data-rule="weil"><span class="rule-mark" aria-hidden="true"></span><span>Das Wort „weil“</span></li>
+              <li data-rule="obwohl"><span class="rule-mark" aria-hidden="true"></span><span>Das Wort „obwohl“</span></li>
+              <li data-rule="adjectives"><span class="rule-mark" aria-hidden="true"></span><span>Mindestens drei Adjektive</span><span class="rule-count num" data-count="adjectives">0 von 3</span></li>
+            </ul>
+            <p class="task-hint" hidden><svg class="icon" aria-hidden="true"><use href="#i-bulb"/></svg><span>Tipp: Jeder Satz endet mit einem Punkt, Ausrufezeichen oder Fragezeichen. Die Liste zeigt, was noch fehlt.</span></p>
+          </fieldset>
+
+          <div class="level-actions">
+            <button class="btn btn-primary" type="button" data-check="6">Geschichte prüfen</button>
+            <p class="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FINAL SCENE ============ -->
+  <section class="screen screen-final" id="screen-final" aria-labelledby="final-title" hidden>
+    <div class="final-heads">
+      <h2 class="final-title" id="final-title">DU HAST WEIHNACHTEN GERETTET!</h2>
+      <p class="final-sub">Das Geheimnis ist gelöst!</p>
+    </div>
+    <div class="final-stage">
+      <svg class="final-svg" id="final-svg" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <g id="final-village"></g>
+        <path class="v-snow" d="M0 600c200-20 420-16 620-4s380-12 580-6v110H0z"/>
+        <g id="final-house-wrap"></g>
+        <g id="final-crumbs"></g>
+        <g id="final-santa-wrap"></g>
+        <g id="final-bubbles"></g>
+      </svg>
+    </div>
+    <button class="btn btn-glass btn-small final-skip" type="button" id="btn-skip">Szene überspringen</button>
+    <div class="final-result" id="final-result" hidden>
+      <div class="card result-card">
+        <h2 class="result-title">FROHE<br>WEIHNACHTEN!</h2>
+        <dl class="result-stats">
+          <div><dt>Punkte</dt><dd class="num" id="res-score">0</dd></div>
+          <div><dt>Zeit</dt><dd class="num" id="res-time">00:00</dd></div>
+          <div><dt>Richtige Antworten</dt><dd class="num" id="res-correct">0</dd></div>
+        </dl>
+        <p class="result-note" id="res-note"></p>
+        <button class="btn btn-primary btn-xl" type="button" id="btn-again">NOCH EINMAL SPIELEN</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ============ DIALOGS ============ -->
+<dialog class="dialog card" id="rules-dialog" aria-labelledby="rules-title">
+  <h2 class="dialog-title" id="rules-title">Spielregeln</h2>
+  <ol class="rules-list">
+    <li>Es gibt <strong>sechs Rätsel</strong>. Das nächste öffnet sich erst, wenn das aktuelle gelöst ist.</li>
+    <li>Jedes Rätsel bringt bis zu 100 Punkte. Jeder Fehlversuch kostet 10 Punkte, aber mindestens 50 bleiben. Ihr dürft so oft probieren, wie ihr wollt.</li>
+    <li>Nach einem Fehler erscheint ein Tipp. Die Lösung verraten wir nicht.</li>
+    <li>Mit jedem gelösten Rätsel wird euer Lebkuchenhaus schöner.</li>
+    <li>Umlaute dürft ihr auch als ae, oe, ue und ss schreiben.</li>
+  </ol>
+  <form method="dialog" class="dialog-actions">
+    <button class="btn btn-primary" type="submit">Verstanden</button>
+  </form>
+</dialog>
+
+<dialog class="dialog dialog-success card" id="success-dialog" aria-labelledby="success-title">
+  <svg class="success-burst" viewBox="0 0 120 120" aria-hidden="true">
+    <circle class="burst-ring" cx="60" cy="60" r="46"/>
+    <path class="burst-check" d="M38 62l15 15 30-32"/>
+  </svg>
+  <h2 class="dialog-title" id="success-title">Rätsel gelöst!</h2>
+  <p class="success-text" id="success-text"></p>
+  <p class="success-points num" id="success-points">+100 Punkte</p>
+  <div class="dialog-actions">
+    <button class="btn btn-primary" type="button" id="btn-next">Weiter</button>
+  </div>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>

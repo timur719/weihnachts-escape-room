@@ -1,0 +1,61 @@
+:root {
+  --space-3xs: 2px; --space-2xs: 4px; --space-xs: 8px; --space-sm: 12px; --space-md: 16px; --space-lg: 24px; --space-xl: 40px; --space-2xl: 64px; --space-3xl: 96px; --space-4xl: 144px;
+  --text-xs: 0.8125rem; --text-sm: 0.9375rem; --text-md: 1.0625rem; --text-lg: 1.25rem; --text-xl: 1.5rem; --text-2xl: 2rem; --text-3xl: 2.75rem;
+  --text-display-s: clamp(2rem, 1.2rem + 3vw, 3.25rem); --text-display: clamp(2.6rem, 1.2rem + 5.2vw, 5.6rem); --text-section: 2rem; --text-title: 1.25rem; --text-lead: 1.125rem;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1); --ease-in: cubic-bezier(0.7, 0, 0.84, 0); --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --dur-micro: 120ms; --dur-short: 220ms; --dur-long: 420ms; --dur-scene: 900ms;
+  --container: 1320px; --gutter: 48px; --gap-columns: 32px; --section-gap-s: 120px; --section-gap: 144px; --section-gap-l: 176px;
+  --z-base: 1; --z-raised: 10; --z-dropdown: 100; --z-sticky: 200; --z-sticky-nav: 300; --z-modal: 400; --z-toast: 500; --z-tooltip: 600;
+
+  /* The five colours from the brief, in OKLCH */
+  --brief-navy: oklch(22.8% 0.053 265.2);   /* #101B35 */
+  --brief-red: oklch(52.3% 0.171 25.3);     /* #B83232 */
+  --brief-green: oklch(37.8% 0.067 163.8);  /* #174D38 */
+  --brief-gold: oklch(81.9% 0.115 83);      /* #E8BD68 */
+  --brief-cream: oklch(98.4% 0.017 84.6);   /* #FFF9ED */
+
+  --color-paper: var(--brief-navy); --color-paper-2: oklch(29% 0.062 265.2); --color-paper-3: oklch(16% 0.042 265.2);
+  --color-ink: var(--brief-cream); --color-ink-2: oklch(91% 0.028 84); --color-muted: oklch(80% 0.035 262);
+  --color-rule: oklch(98.4% 0.017 84.6 / 0.16); --color-rule-strong: oklch(98.4% 0.017 84.6 / 0.32);
+  --color-accent: var(--brief-red); --color-accent-hover: oklch(57% 0.18 25.3); --color-accent-press: oklch(46% 0.16 25.3); --color-accent-ink: var(--brief-cream);
+  --color-focus: var(--brief-gold);
+  --color-gold: var(--brief-gold); --color-gold-deep: oklch(68% 0.12 75); --color-gold-glow: oklch(85% 0.14 85 / 0.55);
+  --color-green: var(--brief-green); --color-green-2: oklch(45% 0.08 160);
+  --color-success: oklch(80% 0.15 152); --color-success-bg: oklch(37.8% 0.067 163.8 / 0.55);
+  --color-error: oklch(74% 0.15 25); --color-error-bg: oklch(52.3% 0.171 25.3 / 0.28);
+  --color-glass: oklch(29% 0.062 265 / 0.62); --color-glass-strong: oklch(24% 0.058 265 / 0.86); --color-field: oklch(16% 0.042 266 / 0.55);
+  --color-shadow: oklch(10% 0.03 265.2 / 0.55);
+  --color-scrim: oklch(10% 0.03 265.2 / 0.55); --color-scrim-soft: oklch(10% 0.03 265.2 / 0.25); --color-scrim-result: oklch(10% 0.03 265.2 / 0.35);
+  --color-sheen: oklch(98.4% 0.017 84.6 / 0.25); --color-sheen-strong: oklch(98.4% 0.017 84.6 / 0.3); --color-gold-tint: oklch(81.9% 0.115 83 / 0.12);
+  --color-field-disabled: oklch(22.8% 0.053 265.2 / 0.35); --color-ink-disabled: oklch(80% 0.035 262 / 0.8);
+
+  /* Sky and village */
+  --color-sky-top: oklch(14% 0.04 265.2); --color-sky-glow: oklch(33% 0.07 265.2);
+  --color-moon: oklch(95% 0.045 90); --color-star: oklch(96% 0.03 90);
+  --color-hill-far: oklch(31% 0.05 262); --color-snow: oklch(95% 0.014 250); --color-snow-shade: oklch(83% 0.03 255); --color-snow-deep: oklch(72% 0.04 258);
+  --color-house: oklch(34% 0.05 262); --color-house-2: oklch(40% 0.045 40); --color-timber: oklch(24% 0.035 262);
+  --color-pine: oklch(33% 0.065 165); --color-pine-dark: oklch(26% 0.055 168);
+  --color-window: oklch(84% 0.13 80); --color-window-warm: oklch(76% 0.15 62);
+
+  /* Gingerbread */
+  --color-ginger: oklch(60% 0.11 58); --color-ginger-light: oklch(70% 0.1 66); --color-ginger-dark: oklch(46% 0.095 50); --color-ginger-deep: oklch(35% 0.07 45);
+  --color-icing: var(--brief-cream); --color-window-off: oklch(28% 0.04 55);
+
+  /* Canvas snow and the bite mask */
+  --color-flake: rgb(242 246 252); --color-mask-on: oklch(99.5% 0.005 265.2); --color-mask-off: oklch(8% 0.01 265.2);
+
+  /* Santa */
+  --color-skin: oklch(86% 0.055 55); --color-cheek: oklch(72% 0.12 25); --color-nose: oklch(76% 0.11 30); --color-mouth: oklch(32% 0.1 22);
+  --color-eye: oklch(20% 0.02 260); --color-boot: oklch(19% 0.02 260); --color-red-dark: oklch(44% 0.15 25);
+
+  /* Paper in levels 4 and 5 */
+  --color-parchment: oklch(91% 0.04 85); --color-parchment-ink: oklch(30% 0.05 55); --color-sepia: oklch(82% 0.05 72);
+  --color-diary-line: oklch(30% 0.05 55 / 0.14); --color-sepia-glow: oklch(82% 0.05 72 / 0.16);
+
+  --font-display: "Gloock", "Georgia", ui-serif, serif;
+  --font-body: "Golos Text", ui-sans-serif, system-ui, sans-serif;
+  --font-outlier: var(--font-display);
+  --radius-card: 24px; --radius-field: 12px; --radius-pill: 999px; --rule-hair: 1px;
+  --shadow-card: 0 24px 60px -24px var(--color-shadow), 0 2px 0 0 oklch(98.4% 0.017 84.6 / 0.06) inset;
+  --tracking-display: -0.01em;
+}
