@@ -141,7 +141,7 @@
 
   /* ================================================================ state */
   const LEVEL_PARTS = {
-    1: ['1a', '1b', '1c', '1d-anna', '1d-max', '1d-lisa', '1d-paul'],
+    1: ['1a', '1b', '1c', '1d-zak', '1d-anna', '1d-lisa', '1d-paul'],
     2: ['2-1', '2-2', '2-3', '2-4', '2-5'],
     3: ['3a', '3b'],
     4: ['4a', '4b'],
@@ -461,9 +461,9 @@
     const results = {
       '1a': checkTranslation1(val('in-1a')),
       '1b': radio('q1b') === 'ort',
-      '1c': radio('q1c') === 'max',
+      '1c': radio('q1c') === 'zak',
     };
-    for (const who of ['anna', 'max', 'lisa', 'paul']) {
+    for (const who of ['zak', 'anna', 'lisa', 'paul']) {
       const input = $('#in-1d-' + who);
       const ok = isPerfektQuestion(input.value);
       results['1d-' + who] = ok;
@@ -632,7 +632,7 @@
     });
     // Level 1 questions: lock the ones that are right already.
     if (level === 1) {
-      for (const who of ['anna', 'max', 'lisa', 'paul']) {
+      for (const who of ['zak', 'anna', 'lisa', 'paul']) {
         if (S.solved['1d-' + who]) $('#in-1d-' + who).readOnly = true;
       }
     }
@@ -715,7 +715,7 @@
       const task = taskFor(part);
       if (task) lockTask(task);
     }
-    if (['1d-anna', '1d-max', '1d-lisa', '1d-paul'].every((p) => S.solved[p])) lockTask($('.task[data-part="1d"]'));
+    if (['1d-zak', '1d-anna', '1d-lisa', '1d-paul'].every((p) => S.solved[p])) lockTask($('.task[data-part="1d"]'));
     if (S.solved['5-4a'] && S.solved['5-4b']) lockTask($('.task[data-part="5-4"]'));
     if (LEVEL_PARTS[2].every((p) => S.solved[p])) { $('.code-lock').classList.add('is-open'); $('#code-result').hidden = false; }
     for (let n = 1; n <= S.completed; n++) {
@@ -1208,6 +1208,20 @@
     initSnow();
     wire();
     // Demo: index.html#finale jumps straight to Santa eating the finished house (nothing is saved).
+    // Demo: index.html#level1 … #level6 opens that riddle directly (earlier ones count as solved, nothing is saved).
+    const lv = /^#level([1-6])$/.exec(window.location.hash);
+    if (lv) {
+      const n = Number(lv[1]);
+      demo = true;
+      S = freshState();
+      S.status = 'playing';
+      S.completed = n - 1;
+      S.level = n;
+      S.startedAt = Date.now();
+      for (let k = 1; k < n; k++) { LEVEL_PARTS[k].forEach((part) => { S.solved[part] = true; }); S.levelPoints[k] = 100; }
+      enterGame();
+      return;
+    }
     if (window.location.hash === '#finale') {
       demo = true;
       S = freshState();

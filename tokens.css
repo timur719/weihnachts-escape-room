@@ -37,6 +37,10 @@
   --color-pine: oklch(33% 0.065 165); --color-pine-dark: oklch(26% 0.055 168);
   --color-window: oklch(84% 0.13 80); --color-window-warm: oklch(76% 0.15 62);
 
+  --color-house-shade: oklch(28% 0.045 262); --color-roof-tile: oklch(31% 0.04 262); --color-brick: oklch(42% 0.09 35); --color-brick-line: oklch(32% 0.06 35);
+  --color-shutter: oklch(44% 0.13 25); --color-icicle: oklch(90% 0.03 240); --color-pine-light: oklch(40% 0.075 160); --color-glass-stain: oklch(62% 0.14 250);
+  --color-hair-brown: oklch(40% 0.07 50); --color-hair-blond: oklch(80% 0.11 85); --color-hair-dark: oklch(26% 0.03 40); --color-hair-red: oklch(56% 0.14 45);
+
   /* Gingerbread */
   --color-ginger: oklch(60% 0.11 58); --color-ginger-light: oklch(70% 0.1 66); --color-ginger-dark: oklch(46% 0.095 50); --color-ginger-deep: oklch(35% 0.07 45);
   --color-icing: var(--brief-cream); --color-window-off: oklch(28% 0.04 55);
